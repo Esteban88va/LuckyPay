@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.luckypay.models.Servicio;
+import com.example.luckypay.models.usuarios.Servicio;
 
 public interface ServicioRepository extends JpaRepository<Servicio, Long> {
 

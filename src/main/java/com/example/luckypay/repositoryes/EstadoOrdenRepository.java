@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.luckypay.models.EstadoOrden;
+import com.example.luckypay.models.usuarios.EstadoOrden;
 
 public interface EstadoOrdenRepository extends JpaRepository<EstadoOrden, Long> {
 

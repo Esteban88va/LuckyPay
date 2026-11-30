@@ -5,8 +5,8 @@ import org.mapstruct.Mapping;
 
 import com.example.luckypay.dtos.DetalleOrdenDto;
 import com.example.luckypay.dtos.OrdenServicioDto;
-import com.example.luckypay.models.DetalleOrden;
-import com.example.luckypay.models.OrdenServicio;
+import com.example.luckypay.models.usuarios.DetalleOrden;
+import com.example.luckypay.models.usuarios.OrdenServicio;
 
 @Mapper(componentModel = "spring")
 public interface OrdenServicioMapper {

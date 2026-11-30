@@ -1,4 +1,4 @@
-package com.example.luckypay.models;
+package com.example.luckypay.models.usuarios;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

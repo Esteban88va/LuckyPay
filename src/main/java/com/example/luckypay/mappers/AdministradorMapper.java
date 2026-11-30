@@ -5,7 +5,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import com.example.luckypay.dtos.AdministradorDto;
-import com.example.luckypay.models.Administrador;
+import com.example.luckypay.models.usuarios.Administrador;
 
 @Mapper(componentModel = "spring")
 public interface AdministradorMapper {
@@ -28,6 +28,7 @@ public interface AdministradorMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "activo", ignore = true)
     @Mapping(target = "tipoDoc", ignore = true)
+    
     Administrador toEntidad(AdministradorDto dto);
 
     // Copia los datos del DTO sobre un administrador que ya existe (actualizar)
@@ -38,5 +39,6 @@ public interface AdministradorMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "activo", ignore = true)
     @Mapping(target = "tipoDoc", ignore = true)
+    @Mapping(target = "ciudad", ignore = true)
     void actualizarEntidad(AdministradorDto dto, @MappingTarget Administrador administrador);
 }
