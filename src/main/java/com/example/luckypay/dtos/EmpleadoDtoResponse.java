@@ -11,7 +11,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class EmpleadoDtoResponse {
+public class EmpleadoDtoResponse extends UsuarioDtoResponse{
 
     private String cargo;
     private Double sueldo;
