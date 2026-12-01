@@ -17,9 +17,9 @@ import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter
-@AllArgsConstructor 
-@NoArgsConstructor 
-@SuperBuilder 
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
 public class UsuarioDto {
         private Long id;
 @JsonProperty("nomb")
@@ -51,7 +51,7 @@ private String tele;
     // numDoc no puede ser nulo y debe ser positivo
     @NotNull(message = "El número de documento es obligatorio")
     @Positive(message = "El número de documento debe ser positivo")
-    private Long numDoc;
+    private String numDoc;
 
     // Credenciales para el registro
     @NotBlank(message = "El nombre de usuario es obligatorio")

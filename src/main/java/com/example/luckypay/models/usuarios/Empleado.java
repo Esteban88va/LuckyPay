@@ -20,7 +20,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class Empleado extends Usuario {
-    
+
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn (name="tipo_emple", nullable=false)
     private CargosEmpleados cargo;
