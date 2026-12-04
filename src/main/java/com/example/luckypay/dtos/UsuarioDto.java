@@ -15,7 +15,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 
-@Getter
+@Getter 
 @Setter
 @AllArgsConstructor 
 @NoArgsConstructor 
@@ -51,7 +51,7 @@ private String tele;
     // numDoc no puede ser nulo y debe ser positivo
     @NotNull(message = "El número de documento es obligatorio")
     @Positive(message = "El número de documento debe ser positivo")
-    private Long numDoc;
+    private String numDoc;
 
     // Credenciales para el registro
     @NotBlank(message = "El nombre de usuario es obligatorio")
@@ -64,6 +64,12 @@ private String tele;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Size(min = 8, max = 20, message = "La contraseña debe tener entre 8 y 20 caracteres")
     private String password;
+
+        // Código DANE de la ciudad
+    @NotBlank(message = "La ciudad es obligatoria")
+    @Pattern(regexp = "^[0-9]{5}$", message = "La ciudad debe tener un código DANE de 5 dígitos")
+    private String ciudad;
+
 
 
 }

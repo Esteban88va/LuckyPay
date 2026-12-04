@@ -17,7 +17,7 @@ public interface UsuarioService {
     UsuarioDtoResponse buscarPorId(Long id);
 
     // consultar usuario por numero de documento
-    UsuarioDtoResponse buscarPorNumDoc(Long numDoc);
+    UsuarioDtoResponse buscarPorNumDoc(String numDoc);
 
     // Actualizar Usuario
     UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto);

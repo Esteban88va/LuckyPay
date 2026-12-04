@@ -1,4 +1,6 @@
-package com.example.luckypay.models;
+package com.example.luckypay.models.usuarios;
+
+import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,31 +15,33 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "estados_orden")
+@Table(name = "servicios") 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class EstadoOrden {
+public class Servicio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private Long id;
 
-    // El nombre identifica al estado, por eso no se puede repetir
-    @Column(name = "nombre", nullable = false, unique = true, length = 50)
+    @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
     @Column(name = "descripcion", length = 255)
     private String descripcion;
 
-    // Posicion del estado en el flujo (AGENDADA=1 ... ENTREGADA=5, CANCELADA=0)
-    @Column(name = "orden", nullable = false)
-    private int orden;
+    @Column(name = "precio", nullable = false, precision = 12, scale = 2)
+    private BigDecimal precio;
 
-    // Un estado nuevo nace activo (@Builder.Default conserva el true)
+    // Duración estimada en minutos
+    @Column(name = "duracion_estimada", nullable = false)
+    private Integer duracionEstimada;
+
+    // El uso de @Builder.Default permite que un servicio nuevo nazca activo (true)
+    // cuando se crea con el patrón Builder.
     @Builder.Default
     @Column(name = "activo", nullable = false)
     private boolean activo = true;
