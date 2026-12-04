@@ -45,4 +45,5 @@ public class Servicio {
     @Builder.Default
     @Column(name = "activo", nullable = false)
     private boolean activo = true;
+
 }

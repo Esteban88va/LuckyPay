@@ -42,7 +42,7 @@ public List<UsuarioDtoResponse> listarTodos() {
     }
 
     @Override
-    public UsuarioDtoResponse buscarPorNumDoc(Long numDoc) {
+    public UsuarioDtoResponse buscarPorNumDoc(String numDoc) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 

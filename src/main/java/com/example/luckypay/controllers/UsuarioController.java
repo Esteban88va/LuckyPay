@@ -38,7 +38,7 @@ public class UsuarioController {
         ;
     }
      //metodo para probar el fucniconamiento de la aplicacion
-     @GetMapping("")
+    @GetMapping("")
     public String inicio() {
     return "Saludo desde el controlador del Usuario controller";
     }
