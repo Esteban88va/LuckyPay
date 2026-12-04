@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.luckypay.dtos.EstadoOrdenDto;
 import com.example.luckypay.dtos.EstadoOrdenDtoResponse;
 import com.example.luckypay.mappers.EstadoOrdenMapper;
-import com.example.luckypay.models.EstadoOrden;
+import com.example.luckypay.models.usuarios.EstadoOrden;
 import com.example.luckypay.repositoryes.EstadoOrdenRepository;
 import com.example.luckypay.services.EstadoOrdenServices;
 

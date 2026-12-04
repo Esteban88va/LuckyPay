@@ -5,7 +5,7 @@ import org.mapstruct.Mapping;
 
 import com.example.luckypay.dtos.EstadoOrdenDto;
 import com.example.luckypay.dtos.EstadoOrdenDtoResponse;
-import com.example.luckypay.models.EstadoOrden;
+import com.example.luckypay.models.usuarios.EstadoOrden;
 
 @Mapper(componentModel = "spring")
 public interface EstadoOrdenMapper {
