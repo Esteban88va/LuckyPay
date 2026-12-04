@@ -17,9 +17,9 @@ import lombok.experimental.SuperBuilder;
 
 @Getter 
 @Setter
-@AllArgsConstructor 
-@NoArgsConstructor 
-@SuperBuilder 
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
 public class UsuarioDto {
         private Long id;
 @JsonProperty("nomb")
