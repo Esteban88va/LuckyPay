@@ -12,7 +12,5 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class AdministradorDto extends UsuarioDto {
-
-    private boolean activo;
-
+    private String telefonoCorporativo;
 }

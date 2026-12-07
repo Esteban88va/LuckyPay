@@ -18,6 +18,8 @@ public interface UsuarioMapper {
     @Mapping(source = "tel", target = "tele")
     @Mapping(source = "tipoDoc.nombre", target = "tipoDoc")
     @Mapping(source = "numDoc", target = "numDoc")
+    @Mapping(source = "ciudad.nombre", target = "ciudad")
+    @Mapping(source = "ciudad.departamento.nombre", target = "departamento")
     UsuarioDtoResponse convierteaDto(Usuario usuario);
 
     // convertir de DTO a Entidad
@@ -27,8 +29,10 @@ public interface UsuarioMapper {
     @Mapping(source = "tele", target = "tel")
     @Mapping(source = "numDoc", target = "numDoc")
 
-    // Las relaciones se asignan desde el services
+       // Las relaciones se asignan desde el services
     @Mapping(target = "tipoDoc", ignore = true)
+    @Mapping(target = "ciudad", ignore = true)
     Usuario convierteaEntidad(UsuarioDto usuarioDto);
+
 
 }

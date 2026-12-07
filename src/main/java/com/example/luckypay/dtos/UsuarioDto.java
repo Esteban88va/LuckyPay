@@ -42,8 +42,6 @@ private String direc;
 @NotBlank(message = "El teléfono es obligatorio")
 @Pattern(regexp = "^[0-9]{10}$", message = "El teléfono debe tener 10 dígitos")
 private String tele;
-
-
   // tipoDoc no puede ser nulo
     @NotNull(message = "El tipo de documento es obligatorio")
     private Byte tipoDoc;
@@ -52,6 +50,10 @@ private String tele;
     @NotNull(message = "El número de documento es obligatorio")
     @Positive(message = "El número de documento debe ser positivo")
     private String numDoc;
+    // Código DANE de la ciudad
+    @NotBlank(message = "La ciudad es obligatoria")
+    @Pattern(regexp = "^[0-9]{5}$", message = "La ciudad debe tener un código DANE de 5 dígitos")
+    private String ciudad;
 
     // Credenciales para el registro
     @NotBlank(message = "El nombre de usuario es obligatorio")
@@ -64,12 +66,6 @@ private String tele;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Size(min = 8, max = 20, message = "La contraseña debe tener entre 8 y 20 caracteres")
     private String password;
-
-        // Código DANE de la ciudad
-    @NotBlank(message = "La ciudad es obligatoria")
-    @Pattern(regexp = "^[0-9]{5}$", message = "La ciudad debe tener un código DANE de 5 dígitos")
-    private String ciudad;
-
 
 
 }

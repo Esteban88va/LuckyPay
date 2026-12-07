@@ -1,5 +1,4 @@
 package com.example.luckypay.models.usuarios;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -18,16 +17,17 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 @Entity
-@Table (name = "usuarios")
-@Inheritance (strategy = InheritanceType.JOINED)
-@Getter @Setter
+@Table(name = "usuarios")
+@Inheritance(strategy = InheritanceType.JOINED)
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @SuperBuilder
 public class Usuario {
 
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -49,9 +49,9 @@ public class Usuario {
     @Column(name = "telefono", length = 20)
     private String tel;
 
-    public void setCiudad(Ciudad ciudad) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
+    // No es necesario agregar Departamento, ya que lo obtenemos mediante la ciudad.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ciudad_codigo")
+    private Ciudad ciudad;
 
 }
