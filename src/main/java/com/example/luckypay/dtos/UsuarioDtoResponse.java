@@ -27,7 +27,8 @@ public class UsuarioDtoResponse {
     private String tipoDoc;
 
     private String numDoc;
-
+    private String ciudad;
+    private String departamento;
 
 }
 

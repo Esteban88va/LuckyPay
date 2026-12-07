@@ -13,7 +13,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class EmpleadoDtoResponse extends UsuarioDtoResponse{
 
-    private String cargo;
+    private Byte cargo;
     private Double sueldo;
 
 }

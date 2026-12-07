@@ -20,9 +20,6 @@ import lombok.Builder;
 @NoArgsConstructor
 @SuperBuilder
 public class Administrador extends Usuario {
-
-    @Builder.Default
-    @Column(name = "activo", nullable = false)
-    private boolean activo = true;
-
+@Column(name = "telefono_corporativo", length = 20)
+private String telefonoCorporativo;
 }
