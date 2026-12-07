@@ -7,18 +7,21 @@ import com.example.luckypay.dtos.UsuarioDtoResponse;
 
 public interface UsuarioService {
 
-    // registrar un nuevo usuario
+    // Registrar un nuevo usuario
     UsuarioDtoResponse guardar(UsuarioDto usuarioDto);
 
+    // Listar todos los usuarios
     List<UsuarioDtoResponse> listarTodos();
 
+    // Consultar usuario por id
     UsuarioDtoResponse buscarPorId(Long id);
 
+    // Consultar usuario por numero de documento
     UsuarioDtoResponse buscarPorNumDoc(String numDoc);
 
-    UsuarioDtoResponse  actualizar(Long id, UsuarioDto usuarioDto);
+    // Actualizar usuario
+    UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto);
 
+    // Eliminar usuario con cuerpo
     void eliminar(Long id);
-
 }
-

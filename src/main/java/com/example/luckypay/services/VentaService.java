@@ -1,15 +1,19 @@
 package com.example.luckypay.services;
 
 import java.util.List;
-import java.util.Optional;
 
 import com.example.luckypay.dtos.VentaDto;
-import com.example.luckypay.models.Venta;
+import com.example.luckypay.dtos.VentaDtoResponse;
 
 public interface VentaService {
 
-    List<Venta> listarVentas();
-    Optional<Venta> buscarPorId(Long id);
-    Venta guardarVenta(VentaDto ventaDto);
-    void eliminarVenta(Long id);
+    VentaDtoResponse guardar(VentaDto ventaDto);
+
+    List<VentaDtoResponse> listarTodos();
+
+    VentaDtoResponse buscarPorId(Long id);
+
+    VentaDtoResponse actualizar(Long id, VentaDto ventaDto);
+
+    void eliminar(Long id);
 }

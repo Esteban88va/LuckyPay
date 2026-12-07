@@ -8,46 +8,67 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.luckypay.dtos.VentaDto;
-import com.example.luckypay.models.Venta;
+import com.example.luckypay.dtos.VentaDtoResponse;
 import com.example.luckypay.services.VentaService;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping ("/ventas")
+@RequestMapping("api/ventas")
+@RequiredArgsConstructor
 public class VentaController {
-    
-    private final VentaService ventaService;
 
-    public VentaController(VentaService ventaService) {
-        this.ventaService = ventaService;
+    private final VentaService ventaServices;
+
+    @PostMapping("/crear")
+    public ResponseEntity<VentaDtoResponse> guardar(
+            @Valid @RequestBody VentaDto dto) {
+
+        VentaDtoResponse ventaGuardada =
+                ventaServices.guardar(dto);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(ventaGuardada);
     }
 
     @GetMapping
-    public ResponseEntity<List<Venta>> obtenerTodas() {
-        return ResponseEntity.ok(ventaService.listarVentas());
+    public ResponseEntity<List<VentaDtoResponse>> listarTodos() {
+
+        return ResponseEntity.ok(
+                ventaServices.listarTodos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Venta> obtenerPorId(@PathVariable Long id) {
-        return ventaService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<VentaDtoResponse> buscarPorId(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                ventaServices.buscarPorId(id));
     }
 
-    @PostMapping
-    public ResponseEntity<Venta> crearVenta(@RequestBody VentaDto ventaDTO) {
-        Venta nuevaVenta = ventaService.guardarVenta(ventaDTO);
-        return new ResponseEntity<>(nuevaVenta, HttpStatus.CREATED);
+    @PutMapping("/{id}")
+    public ResponseEntity<VentaDtoResponse> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody VentaDto dto) {
+
+        return ResponseEntity.ok(
+                ventaServices.actualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarVenta(@PathVariable Long id) {
-        ventaService.eliminarVenta(id);
+    public ResponseEntity<Void> eliminar(
+            @PathVariable Long id) {
+
+        ventaServices.eliminar(id);
+
         return ResponseEntity.noContent().build();
     }
 }

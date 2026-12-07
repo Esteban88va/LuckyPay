@@ -1,23 +1,30 @@
 package com.example.luckypay.dtos;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
 public class VentaDto {
-    private double total;
-    private Long usuarioId;
 
-    public double getTotal() {
-        return total;
-    }
+    private Long idVenta;
 
-    public void setTotal(double total) {
-        this.total = total;
-    }
+    private LocalDateTime fecha;
 
-    public Long getUsuarioId() {
-        return usuarioId;
-    }
+    private BigDecimal total;
 
-    public void setUsuarioId(Long usuarioId) {
-        this.usuarioId = usuarioId;
-    }
+    private String estado;
 
+    private Long clienteId;
+
+    private Long empleadoId;
 }

@@ -1,55 +1,90 @@
 package com.example.luckypay.servicesImplement;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.luckypay.dtos.VentaDto;
-import com.example.luckypay.models.Administrador;
+import com.example.luckypay.dtos.VentaDtoResponse;
+import com.example.luckypay.mappers.VentaMapper;
 import com.example.luckypay.models.Venta;
-import com.example.luckypay.repositoryes.AdministradorRepository;
 import com.example.luckypay.repositoryes.VentaRepository;
 import com.example.luckypay.services.VentaService;
 
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class VentaServicesImpl implements VentaService {
 
     private final VentaRepository ventaRepository;
-    private final AdministradorRepository administradorRepository;
+    private final VentaMapper ventaMapper;
 
-    // Inyección por constructor (Spring Boot la detecta automáticamente sin @Autowired)
-    public VentaServicesImpl(VentaRepository ventaRepository, AdministradorRepository administradorRepository) {
-        this.ventaRepository = ventaRepository;
-        this.administradorRepository = administradorRepository;
+    @Override
+    @Transactional
+    public VentaDtoResponse guardar(VentaDto ventaDto) {
+
+        Venta venta = ventaMapper.toEntidad(ventaDto);
+
+        venta.setIdVenta(null);
+
+        venta.registrar();
+
+        Venta ventaGuardada = ventaRepository.save(venta);
+
+        return ventaMapper.toDto(ventaGuardada);
     }
 
     @Override
-    public List<Venta> listarVentas() {
-        return ventaRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<VentaDtoResponse> listarTodos() {
+
+        return ventaRepository.findAll()
+                .stream()
+                .map(ventaMapper::toDto)
+                .toList();
     }
 
     @Override
-    public Optional<Venta> buscarPorId(Long id) {
-        return ventaRepository.findById(id);
+    @Transactional(readOnly = true)
+    public VentaDtoResponse buscarPorId(Long id) {
+
+        Venta venta = ventaRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No se encontro la venta con ID: " + id));
+
+        return ventaMapper.toDto(venta);
     }
 
     @Override
-    public Venta guardarVenta(VentaDto ventaDTO) {
-        Administrador usuario = administradorRepository.findById(ventaDTO.getUsuarioId())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    @Transactional
+    public VentaDtoResponse actualizar(
+            Long id,
+            VentaDto ventaDto) {
 
-        Venta venta = new Venta();
-        venta.setTotal(ventaDTO.getTotal());
-        venta.setFechaHora(LocalDateTime.now());
-        venta.setUsuario(usuario);
+        Venta venta = ventaRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No se encontro la venta con ID: " + id));
 
-        return ventaRepository.save(venta);
+        venta.setFecha(ventaDto.getFecha());
+        venta.setTotal(ventaDto.getTotal());
+        venta.setEstado(ventaDto.getEstado());
+
+        Venta ventaActualizada = ventaRepository.save(venta);
+
+        return ventaMapper.toDto(ventaActualizada);
     }
 
     @Override
-    public void eliminarVenta(Long id) {
-        ventaRepository.deleteById(id);
+    @Transactional
+    public void eliminar(Long id) {
+
+        Venta venta = ventaRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No se encontro la venta con ID: " + id));
+
+        ventaRepository.delete(venta);
     }
 }
