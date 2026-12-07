@@ -1,7 +1,5 @@
 package com.example.luckypay.models;
 
-import java.math.BigDecimal;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,33 +13,33 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "servicios") 
+@Table(name = "proveedores")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Servicio {
+public class Proveedor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_proveedor")
     private Long id;
 
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
-    @Column(name = "descripcion", length = 255)
-    private String descripcion;
+    // El NIT identifica al proveedor, por eso no se puede repetir
+    @Column(name = "nit", nullable = false, unique = true, length = 20)
+    private String nit;
 
-    @Column(name = "precio", nullable = false, precision = 12, scale = 2)
-    private BigDecimal precio;
+    @Column(name = "telefono", length = 20)
+    private String telefono;
 
-    // Duración estimada en minutos
-    @Column(name = "duracion_estimada", nullable = false)
-    private Integer duracionEstimada;
+    @Column(name = "correo", length = 120)
+    private String correo;
 
-    // El uso de @Builder.Default permite que un servicio nuevo nazca activo (true)
-    // cuando se crea con el patrón Builder.
+    // Un proveedor nuevo nace activo (@Builder.Default conserva el true)
     @Builder.Default
     @Column(name = "activo", nullable = false)
     private boolean activo = true;

@@ -8,10 +8,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.luckypay.dtos.AdministradorDto;
 import com.example.luckypay.mappers.AdministradorMapper;
-import com.example.luckypay.models.Administrador;
+
 import com.example.luckypay.models.auth.Rol;
 import com.example.luckypay.models.auth.UsuarioAuth;
 import com.example.luckypay.models.auth.UsuarioAuthRol;
+import com.example.luckypay.models.usuarios.Administrador;
 import com.example.luckypay.models.usuarios.TipoDocumento;
 import com.example.luckypay.repositoryes.AdministradorRepository;
 import com.example.luckypay.repositoryes.RolRepository;

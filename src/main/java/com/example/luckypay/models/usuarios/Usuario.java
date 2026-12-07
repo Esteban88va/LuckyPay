@@ -49,5 +49,9 @@ public class Usuario {
     @Column(name = "telefono", length = 20)
     private String tel;
 
+    public void setCiudad(Ciudad ciudad) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
 
 }

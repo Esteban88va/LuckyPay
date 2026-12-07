@@ -5,7 +5,7 @@ import org.mapstruct.Mapping;
 
 import com.example.luckypay.dtos.ServicioDto;
 import com.example.luckypay.dtos.ServicioDtoResponse;
-import com.example.luckypay.models.Servicio;
+import com.example.luckypay.models.usuarios.Servicio;
 
 @Mapper(componentModel = "spring")
 public interface ServicioMapper {

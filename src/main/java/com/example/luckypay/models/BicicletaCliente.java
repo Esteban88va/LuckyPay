@@ -13,20 +13,25 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "estados_orden")
+@Table(name = "bicicletas_cliente")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
-public class EstadoOrden {
+public class BicicletaCliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_bicicleta_cliente")
     private Long id;
 
-    // Ej: AGENDADA, RECIBIDA, EN_PROCESO, FINALIZADA, CANCELADA
-    @Column(name = "nombre", nullable = false, unique = true, length = 30)
-    private String nombre;
+    @Column(name = "marca", nullable = false, length = 50)
+    private String marca;
 
+    @Column(name = "modelo", nullable = false, length = 50)
+    private String modelo;
+
+    @Column(name = "color", length = 30)
+    private String color;
 }

@@ -1,4 +1,4 @@
-package com.example.luckypay.models;
+package com.example.luckypay.models.usuarios;
 
 import java.math.BigDecimal;
 
