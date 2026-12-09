@@ -11,8 +11,7 @@ import com.example.luckypay.models.usuarios.OrdenServicio;
 @Mapper(componentModel = "spring")
 public interface OrdenServicioMapper {
 
-    // De Entidad a DTO (el estado sale como texto y los detalles se convierten
-    // con el método de abajo)
+    // De Entidad a DTO (el estado sale como texto y los detalles se convierten con el método de abajo)
     @Mapping(source = "estado.nombre", target = "estado")
     OrdenServicioDto toDto(OrdenServicio orden);
 
@@ -27,4 +26,5 @@ public interface OrdenServicioMapper {
     // Detalle de la orden: el servicio sale como su nombre
     @Mapping(source = "servicio.nombre", target = "servicio")
     DetalleOrdenDto toDetalleDto(DetalleOrden detalle);
+
 }

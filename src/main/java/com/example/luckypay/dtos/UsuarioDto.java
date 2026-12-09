@@ -15,7 +15,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 
-@Getter 
+@Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
@@ -42,6 +42,7 @@ private String direc;
 @NotBlank(message = "El teléfono es obligatorio")
 @Pattern(regexp = "^[0-9]{10}$", message = "El teléfono debe tener 10 dígitos")
 private String tele;
+
   // tipoDoc no puede ser nulo
     @NotNull(message = "El tipo de documento es obligatorio")
     private Byte tipoDoc;

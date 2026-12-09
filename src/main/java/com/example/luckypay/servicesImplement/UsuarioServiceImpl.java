@@ -78,7 +78,33 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
+<<<<<<< HEAD
+public List<UsuarioDtoResponse> listarTodos() {
+    return usuarioRepository.findAll()
+            .stream()
+            .map(usuarioMapper::convierteaDto)
+            .toList();
+}
+
+    @Override
+    public UsuarioDtoResponse buscarPorId(Long id) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public UsuarioDtoResponse buscarPorNumDoc(String numDoc) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+=======
     @Transactional
+>>>>>>> adb8e96986ad2c0f342bc7f97f3cc41e465a8df0
     public void eliminar(Long id) {
         if (!usuarioRepository.existsById(id)) {
             throw new EntityNotFoundException("Usuario no encontrado con id: " + id);

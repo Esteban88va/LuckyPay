@@ -20,8 +20,8 @@ import com.example.luckypay.services.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor 
-@RestController 
+@RequiredArgsConstructor
+@RestController
 @RequestMapping ("/api/usuarios")
 public class UsuarioController {
         private final UsuarioService usuarioService;
@@ -30,7 +30,7 @@ public class UsuarioController {
     // 1. Registrar un nuevo usuario
     @PostMapping
     public ResponseEntity <UsuarioDtoResponse> guardar(@Valid @RequestBody UsuarioDto usuarioDto) {
-        
+
         UsuarioDtoResponse usuarioguardado = usuarioService.guardar(usuarioDto);
         return ResponseEntity
         .status(HttpStatus.CREATED)
@@ -38,12 +38,12 @@ public class UsuarioController {
         ;
     }
      //metodo para probar el fucniconamiento de la aplicacion
-     @GetMapping("")
+    @GetMapping("")
     public String inicio() {
     return "Saludo desde el controlador del Usuario controller";
     }
 
-    
+
     // Consulta usuario por Id
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioDtoResponse> consutaId(@PathVariable Long id) {
@@ -99,7 +99,7 @@ public class UsuarioController {
     }
 
     //Consultar todos los Usuarios de la Base de datos
- 
+
 @GetMapping("/todos")
 public List<UsuarioDtoResponse> allUsers() {
     return usuarioService.listarTodos();
