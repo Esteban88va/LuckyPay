@@ -78,7 +78,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
-<<<<<<< HEAD
+
 public List<UsuarioDtoResponse> listarTodos() {
     return usuarioRepository.findAll()
             .stream()
@@ -102,9 +102,7 @@ public List<UsuarioDtoResponse> listarTodos() {
     }
 
     @Override
-=======
     @Transactional
->>>>>>> adb8e96986ad2c0f342bc7f97f3cc41e465a8df0
     public void eliminar(Long id) {
         if (!usuarioRepository.existsById(id)) {
             throw new EntityNotFoundException("Usuario no encontrado con id: " + id);

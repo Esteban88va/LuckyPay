@@ -2,6 +2,8 @@ package com.example.luckypay.models;
 
 import java.time.LocalDateTime;
 
+import com.example.luckypay.models.producto.Producto;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -30,6 +32,10 @@ public class MovimientoInventario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_movimiento")
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_producto", nullable = false)
+    private Producto producto;
 
     // Llave foranea: tipo de movimiento (ENTRADA, SALIDA, AJUSTE)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

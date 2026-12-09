@@ -1,4 +1,5 @@
 package com.example.luckypay.models.usuarios;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -49,13 +50,7 @@ public class Usuario {
     @Column(name = "telefono", length = 20)
     private String tel;
 
-<<<<<<< HEAD
+    public void setCiudad(Ciudad ciudad) {
+        throw new UnsupportedOperationException("Unimplemented method 'setCiudad'");
+    }
 }
-=======
-    // No es necesario agregar Departamento, ya que lo obtenemos mediante la ciudad.
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ciudad_codigo")
-    private Ciudad ciudad;
-
-}
->>>>>>> adb8e96986ad2c0f342bc7f97f3cc41e465a8df0

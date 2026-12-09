@@ -11,13 +11,16 @@ import com.example.luckypay.models.MovimientoInventario;
 public interface MovimientoInventarioMapper {
 
     // 1. De DTO a Entidad
-    // el id lo genera la base de datos, la fecha y el tipo los pone el service
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "producto", ignore = true)
     @Mapping(target = "fecha", ignore = true)
     @Mapping(target = "tipoMovimiento", ignore = true)
     MovimientoInventario toEntidad(MovimientoInventarioDto movimientoDto);
 
-    // 2. De Entidad a DTO de respuesta (el tipo sale como su nombre)
+    // 2. De Entidad a DTO de respuesta
+    @Mapping(source = "producto.id", target = "idProducto")
+    @Mapping(source = "producto.nom", target = "nombreProducto")
+    @Mapping(source = "producto.stock", target = "stockActual")
     @Mapping(source = "tipoMovimiento.nombre", target = "tipoMovimiento")
     MovimientoInventarioDtoResponse toDto(MovimientoInventario movimiento);
 }

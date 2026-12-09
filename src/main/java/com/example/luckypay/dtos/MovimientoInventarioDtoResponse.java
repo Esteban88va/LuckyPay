@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-// DTO de respuesta: datos que se devuelven al consultar un movimiento
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,6 +16,9 @@ import lombok.Setter;
 public class MovimientoInventarioDtoResponse {
 
     private Long id;
+    private Long idProducto;
+    private String nombreProducto;
+    private Integer stockActual;
     private String tipoMovimiento;
     private int cantidad;
     private LocalDateTime fecha;
