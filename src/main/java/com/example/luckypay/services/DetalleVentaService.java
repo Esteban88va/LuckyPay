@@ -3,6 +3,7 @@ package com.example.luckypay.services;
 import java.util.List;
 
 import com.example.luckypay.dtos.DetalleVentaDto;
+import com.example.luckypay.dtos.DetalleVentaDtoResponse;
 
 
 public interface DetalleVentaService {
@@ -16,4 +17,6 @@ public interface DetalleVentaService {
     DetalleVentaDto actualizar(Long id, DetalleVentaDto detalleVentaDto);
 
     void eliminar(Long id);
+
+    List<DetalleVentaDtoResponse> listarTodostarTodos();
 }

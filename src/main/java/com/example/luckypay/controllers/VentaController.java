@@ -43,7 +43,7 @@ public class VentaController {
     public ResponseEntity<List<VentaDtoResponse>> listarTodos() {
 
         return ResponseEntity.ok(
-                ventaServices.listarTodos());
+                ventaServices.listarVentas());
     }
 
     @GetMapping("/{id}")

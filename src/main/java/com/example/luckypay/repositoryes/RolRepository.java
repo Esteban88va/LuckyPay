@@ -13,4 +13,6 @@ public interface RolRepository extends JpaRepository<Rol, Byte> {
     // Busca un rol por su nombre (ej. "ROLE_ADMIN").
     @Query("select r from Rol r where r.nombre = :nombre")
     Optional<Rol> buscarPorNombre(@Param("nombre") String nombre);
+
+    Optional<Rol> findByNombre(String nombre);
 }

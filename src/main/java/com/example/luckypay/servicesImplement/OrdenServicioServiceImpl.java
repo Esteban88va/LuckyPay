@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.luckypay.dtos.OrdenServicioDto;
 import com.example.luckypay.mappers.OrdenServicioMapper;
-import com.example.luckypay.models.DetalleOrden;
-import com.example.luckypay.models.EstadoOrden;
-import com.example.luckypay.models.OrdenServicio;
-import com.example.luckypay.models.Servicio;
+import com.example.luckypay.models.usuarios.DetalleOrden;
+import com.example.luckypay.models.usuarios.EstadoOrden;
+import com.example.luckypay.models.usuarios.OrdenServicio;
+import com.example.luckypay.models.usuarios.Servicio;
 import com.example.luckypay.repositoryes.DetalleOrdenRepository;
 import com.example.luckypay.repositoryes.EstadoOrdenRepository;
 import com.example.luckypay.repositoryes.OrdenServicioRepository;

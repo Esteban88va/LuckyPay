@@ -3,6 +3,7 @@ package com.example.luckypay.models;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.example.luckypay.models.usuarios.Cliente;
 import com.example.luckypay.models.usuarios.Empleado;
 
 import jakarta.persistence.Entity;

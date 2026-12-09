@@ -99,7 +99,7 @@ public class UsuarioController {
     }
 
     //Consultar todos los Usuarios de la Base de datos
- 
+
 @GetMapping("/todos")
 public List<UsuarioDtoResponse> allUsers() {
     return usuarioService.listarTodos();

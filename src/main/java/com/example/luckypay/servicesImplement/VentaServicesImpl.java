@@ -38,9 +38,7 @@ public class VentaServicesImpl implements VentaService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public List<VentaDtoResponse> listarTodos() {
-
+    @Transactional(readOnly = true)    public List<VentaDtoResponse> listarVentas() {
         return ventaRepository.findAll()
                 .stream()
                 .map(ventaMapper::toDto)

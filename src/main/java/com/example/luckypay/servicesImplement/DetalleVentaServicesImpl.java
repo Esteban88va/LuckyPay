@@ -23,7 +23,7 @@ public class DetalleVentaServicesImpl implements DetalleVentaService {
 
         @Override
         @Transactional
-        public DetalleVentaDtoResponse guardar(DetalleVentaDto detalleVentaDto) {
+        public DetalleVentaDto guardar(DetalleVentaDto detalleVentaDto) {
 
         DetalleVenta detalleVenta =
                 detalleVentaMapper.toEntidad(detalleVentaDto);
@@ -98,4 +98,10 @@ public class DetalleVentaServicesImpl implements DetalleVentaService {
 
         detalleVentaRepository.delete(detalleVenta);
 }
+
+        @Override
+        public List<DetalleVentaDtoResponse> listarTodostarTodos() {
+                // TODO Auto-generated method stub
+                throw new UnsupportedOperationException("Unimplemented method 'listarTodostarTodos'");
+        }
 }

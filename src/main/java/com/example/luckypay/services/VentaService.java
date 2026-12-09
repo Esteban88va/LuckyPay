@@ -9,7 +9,7 @@ public interface VentaService {
 
     VentaDtoResponse guardar(VentaDto ventaDto);
 
-    List<VentaDtoResponse> listarTodos();
+    List<VentaDtoResponse> listarVentas();
 
     VentaDtoResponse buscarPorId(Long id);
 

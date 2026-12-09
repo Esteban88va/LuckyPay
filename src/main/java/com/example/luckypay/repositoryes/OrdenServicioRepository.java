@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.example.luckypay.models.OrdenServicio;
+import com.example.luckypay.models.usuarios.OrdenServicio;
 
 public interface OrdenServicioRepository extends JpaRepository<OrdenServicio, Long> {
 
