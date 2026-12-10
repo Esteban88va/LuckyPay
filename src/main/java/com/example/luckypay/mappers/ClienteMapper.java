@@ -32,5 +32,5 @@ public interface ClienteMapper {
     @Mapping(target = "ciudad", ignore = true)
     @Mapping(target = "tipoCliente", ignore = true)
     @Mapping(target = "id", ignore = true)
-    Cliente toEntidad(ClienteDto dto);
+    Cliente toEntidad(ClienteDto clienteDto);
 }
