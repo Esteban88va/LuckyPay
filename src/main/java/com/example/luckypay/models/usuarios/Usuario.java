@@ -50,7 +50,7 @@ public class Usuario {
     @Column(name = "telefono", length = 20)
     private String tel;
 
-    public void setCiudad(Ciudad ciudad) {
-        throw new UnsupportedOperationException("Unimplemented method 'setCiudad'");
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ciudad_codigo")
+    private Ciudad ciudad;
 }
