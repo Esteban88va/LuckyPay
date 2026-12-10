@@ -55,4 +55,13 @@ public final class CustomExceptions {
             this.errores = Map.copyOf(errores);
         }
     }
+
+    // Excepción para credenciales inválidas en el login (HTTP 401)
+    public static class CredencialesInvalidasException
+            extends RuntimeException {
+
+        public CredencialesInvalidasException(String mensaje) {
+            super(mensaje);
+        }
+    }
 }

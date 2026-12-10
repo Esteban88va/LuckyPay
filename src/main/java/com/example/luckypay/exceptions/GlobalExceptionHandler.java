@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.example.luckypay.exceptions.CustomExceptions.CredencialesInvalidasException;
 import com.example.luckypay.exceptions.CustomExceptions.ReglaNegocioException;
 import com.example.luckypay.exceptions.CustomExceptions.SolicitudInvalidaException;
 import com.example.luckypay.exceptions.CustomExceptions.ValidacionMultipleException;
@@ -105,6 +106,20 @@ public class GlobalExceptionHandler {
                 ex.getMessage(),
                 request,
                 ex.getErrores());
+    }
+
+    // ==================================================
+    // 401 - Credenciales inválidas (login)
+    // ==================================================
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<ApiErrorResponse> manejarCredenciales(
+            CredencialesInvalidasException ex,
+            HttpServletRequest request) {
+
+        return construirRespuesta(
+                HttpStatus.UNAUTHORIZED,
+                ex.getMessage(),
+                request);
     }
 
     // ==================================================
